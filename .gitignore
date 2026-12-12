@@ -1,0 +1,28 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Credentials and private keys
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies and build caches
+node_modules/
+vendor/
+.cache/
+dist/

@@ -1,0 +1,172 @@
+@font-face {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/assets/fonts/opensans-800-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/assets/fonts/opensans-800-latin.woff2) format("woff2");
+  unicode-range:
+    U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/roboto-500-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/roboto-500-latin.woff2) format("woff2");
+  unicode-range:
+    U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+#mfn-rev-slider {
+  background: #fff;
+  container-type: inline-size;
+}
+.lf-slider {
+  --u: min(1px, calc(100cqw / 1920));
+  height: calc(500 * var(--u));
+  position: relative;
+  overflow: hidden;
+}
+.lf-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s linear 0.3s;
+  position: absolute;
+  inset: 0;
+}
+.lf-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+.lf-slide__bg {
+  object-fit: cover;
+  object-position: center top;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.lf-slide__grid {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 960 * var(--u));
+  width: calc(1920 * var(--u));
+  position: absolute;
+}
+.lf-layer {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  white-space: nowrap;
+  position: absolute;
+}
+.lf-slider .tp-caption.small_text {
+  color: #fff;
+  letter-spacing: 0;
+  font-family: Open Sans;
+  font-weight: 800;
+  font-size: calc(var(--fs) * var(--u));
+  line-height: calc(var(--lh) * var(--u));
+  text-shadow: 0 2px 5px #00000080;
+  z-index: 5;
+}
+.lf-slider .lf-btn {
+  color: #fff;
+  cursor: pointer;
+  z-index: 7;
+  box-sizing: border-box;
+  background-color: #0009adbf;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: none;
+}
+.lf-slider .lf-btn:hover,
+.lf-slider .lf-btn:focus-visible {
+  color: #fff;
+  background-color: #ff3a2d;
+}
+.lf-slide.is-active .lf-layer {
+  animation: lf-in-left var(--sp, 0.6s) cubic-bezier(0.645, 0.045, 0.355, 1)
+    10ms both;
+}
+@keyframes lf-in-left {
+  0% {
+    transform: translateX(calc(-1 * var(--x) * var(--u) - 100%));
+  }
+  to {
+    transform: none;
+  }
+}
+.lf-slider .tparrows.uranus {
+  z-index: 20;
+  opacity: 0;
+  background: #fff0;
+  border: 0;
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+  padding: 0;
+  transition: opacity 0.3s;
+  top: 50%;
+}
+.lf-slider .tparrows.uranus:before {
+  width: 50px;
+  height: 50px;
+  font-size: 40px;
+  line-height: 50px;
+  transition: all 0.3s;
+}
+.lf-slider .tparrows.uranus:hover:before {
+  opacity: 0.75;
+}
+.lf-slider .lf-arrow--prev {
+  left: 20px;
+}
+.lf-slider .lf-arrow--next {
+  right: 20px;
+}
+.lf-slider:hover .tparrows.uranus,
+.lf-slider.show-arrows .tparrows.uranus,
+.lf-slider .tparrows.uranus:focus-visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-slide,
+  .lf-slide.is-active {
+    transition: none;
+  }
+  .lf-slide.is-active .lf-layer {
+    animation: none;
+  }
+}
